@@ -32,18 +32,18 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-xs font-medium text-emerald-100/90">
               <li>
-                <a href="#about" className="hover:text-white">
-                  About Us
+                <a href="#products" className="hover:text-white">
+                  Catalog
                 </a>
               </li>
               <li>
                 <a href="#how-it-works" className="hover:text-white">
-                  How Bulk Ordering Works
+                  How It Works
                 </a>
               </li>
               <li>
-                <a href="#products" className="hover:text-white">
-                  Product Catalog
+                <a href="#about" className="hover:text-white">
+                  About Us
                 </a>
               </li>
             </ul>

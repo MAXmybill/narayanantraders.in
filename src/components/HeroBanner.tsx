@@ -33,7 +33,7 @@ export function HeroBanner() {
         className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-18 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
@@ -71,7 +71,7 @@ export function HeroBanner() {
             </div>
 
             {/* Trust Metrics Bar */}
-            <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-emerald-800/80 pt-6 sm:mt-10 sm:max-w-lg sm:gap-4 sm:pt-7">
+            <div className="mt-6 grid grid-cols-3 gap-2.5 border-t border-emerald-800/80 pt-5 sm:mt-7 sm:max-w-lg sm:gap-4 sm:pt-5">
               {HERO_STATS.map((stat) => (
                 <div key={stat.label}>
                   <p className="text-base font-extrabold text-amber-300 sm:text-xl">

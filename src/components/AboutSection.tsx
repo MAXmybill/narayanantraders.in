@@ -52,7 +52,7 @@ export function AboutSection() {
       {/* How Bulk Ordering Works Strip */}
       <section
         id="how-it-works"
-        className="border-b border-stone-200/80 bg-[#f3f1ec] py-10"
+        className="scroll-mt-28 border-b border-stone-200/80 bg-[#f3f1ec] py-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 md:grid-cols-3">
@@ -87,7 +87,7 @@ export function AboutSection() {
       {/* About Us Section */}
       <section
         id="about"
-        className="border-b border-stone-200/80 bg-white py-16 sm:py-20"
+        className="scroll-mt-28 border-b border-stone-200/80 bg-white py-14 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -110,6 +110,10 @@ export function AboutSection() {
                 maintain strict quality sorting, reliable stock availability,
                 and timely dispatch for every business partner we serve.
               </p>
+              <div className="mt-5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 text-xs font-medium text-emerald-950 sm:text-sm">
+                <strong>Bulk Supply Note:</strong> Orders for retail fruit
+                shops, juice centers, and special events are supplied promptly.
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-1">

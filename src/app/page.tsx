@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { CheckCircle2, ShoppingBag, X } from "lucide-react";
 import { AboutSection } from "@/components/AboutSection";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -50,11 +51,28 @@ function CartToast() {
 
 function FloatingCartBar() {
   const { totalItems, openDrawer, isDrawerOpen } = useCart();
+  const [pastHero, setPastHero] = useState(false);
 
-  if (totalItems === 0 || isDrawerOpen) return null;
+  useEffect(() => {
+    const heroEl = document.getElementById("top");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Show floating cart only after scrolling past the green hero section
+        setPastHero(!entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, []);
+
+  if (totalItems === 0 || isDrawerOpen || !pastHero) return null;
 
   return (
-    <div className="fixed right-3.5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] left-3.5 z-30 mx-auto max-w-md sm:right-6 sm:bottom-6 sm:left-auto sm:w-auto">
+    <div className="animate-fade-in-up fixed right-3.5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] left-3.5 z-30 mx-auto max-w-md sm:right-6 sm:bottom-6 sm:left-auto sm:w-auto">
       <button
         type="button"
         onClick={openDrawer}

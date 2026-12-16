@@ -5,9 +5,9 @@ import { Menu, ShoppingBag, Sprout, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About Us" },
-  { href: "#how-it-works", label: "How It Works" },
   { href: "#products", label: "Catalog" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#about", label: "About Us" },
 ];
 
 export function Navbar() {
