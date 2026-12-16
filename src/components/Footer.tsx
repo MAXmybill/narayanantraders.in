@@ -1,0 +1,80 @@
+import { Clock, MapPin, ShieldCheck, Sprout } from "lucide-react";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-stone-200 bg-[#0d3b26] pb-24 text-emerald-100 sm:pb-12">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-10">
+          <div className="sm:col-span-2 md:col-span-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-amber-400 ring-1 ring-white/10">
+                <Sprout className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-white">
+                  Narayanan Traders
+                </p>
+                <p className="text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
+                  Karaikudi Wholesale Hub
+                </p>
+              </div>
+            </div>
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-emerald-200/85">
+              Trusted wholesale supplier of fresh fruits and nutritious cattle
+              feeds. Operating strictly on a wholesale and bulk pre-order basis
+              for shops, juice centers, farms, and events.
+            </p>
+          </div>
+
+          <div className="space-y-3 md:col-span-3">
+            <p className="text-xs font-bold tracking-wider text-amber-300 uppercase">
+              Quick Links
+            </p>
+            <ul className="space-y-2 text-xs font-medium text-emerald-100/90">
+              <li>
+                <a href="#about" className="hover:text-white">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="hover:text-white">
+                  How Bulk Ordering Works
+                </a>
+              </li>
+              <li>
+                <a href="#products" className="hover:text-white">
+                  Product Catalog
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3 md:col-span-4">
+            <p className="text-xs font-bold tracking-wider text-amber-300 uppercase">
+              Operations
+            </p>
+            <div className="space-y-2.5 text-xs text-emerald-100/90">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <span>Karaikudi, Tamil Nadu</span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <span>6:00 AM - 9:00 PM (Pre-Orders Only)</span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <span>Wholesale &amp; Bulk Orders Only - No Retail</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-emerald-900 pt-6 text-center text-xs text-emerald-300/75">
+          &copy; {new Date().getFullYear()} Narayanan Traders, Karaikudi. All
+          rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}

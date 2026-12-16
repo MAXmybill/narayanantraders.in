@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#f2efe8"/>
+    </radialGradient>
+    <linearGradient id="pap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="490" rx="250" ry="34" fill="#d6d3d1" opacity="0.55"/>
+  <!-- Whole papaya -->
+  <ellipse cx="320" cy="315" rx="108" ry="155" transform="rotate(-18 320 315)" fill="url(#pap)"/>
+  <!-- Halved papaya -->
+  <ellipse cx="495" cy="355" rx="95" ry="145" transform="rotate(16 495 355)" fill="#d97706"/>
+  <ellipse cx="495" cy="355" rx="82" ry="132" transform="rotate(16 495 355)" fill="#fb923c"/>
+  <ellipse cx="495" cy="355" rx="34" ry="82" transform="rotate(16 495 355)" fill="#fed7aa"/>
+  <g fill="#292524">
+    <circle cx="504" cy="310" r="6"/><circle cx="490" cy="322" r="6"/><circle cx="506" cy="336" r="6"/>
+    <circle cx="486" cy="352" r="6"/><circle cx="502" cy="364" r="6"/><circle cx="484" cy="380" r="6"/>
+    <circle cx="496" cy="396" r="6"/><circle cx="480" cy="408" r="5"/>
+  </g>
+</svg>

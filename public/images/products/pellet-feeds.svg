@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#faf8f5"/>
+      <stop offset="100%" stop-color="#ebe5dc"/>
+    </radialGradient>
+    <linearGradient id="sack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d6b98c"/>
+      <stop offset="100%" stop-color="#a88454"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="495" rx="250" ry="34" fill="#c7bfb4" opacity="0.55"/>
+  <!-- Burlap sack body -->
+  <path d="M235 235 Q215 390 250 475 Q400 505 550 475 Q585 390 565 235 Z" fill="url(#sack)"/>
+  <ellipse cx="400" cy="240" rx="165" ry="52" fill="#8c6b40"/>
+  <ellipse cx="400" cy="246" rx="150" ry="44" fill="#5c4028"/>
+  <!-- Cattle feed pellets piled inside sack -->
+  <g fill="#7c5533" stroke="#4a301a" stroke-width="2">
+    <rect x="300" y="218" width="38" height="14" rx="7" transform="rotate(-12 319 225)"/>
+    <rect x="345" y="208" width="40" height="14" rx="7" transform="rotate(8 365 215)"/>
+    <rect x="392" y="205" width="42" height="14" rx="7" transform="rotate(-6 413 212)"/>
+    <rect x="440" y="212" width="38" height="14" rx="7" transform="rotate(14 459 219)"/>
+    <rect x="320" y="238" width="42" height="14" rx="7" transform="rotate(5 341 245)"/>
+    <rect x="370" y="234" width="40" height="14" rx="7" transform="rotate(-10 390 241)"/>
+    <rect x="420" y="236" width="42" height="14" rx="7" transform="rotate(6 441 243)"/>
+    <rect x="466" y="232" width="38" height="14" rx="7" transform="rotate(-15 485 239)"/>
+    <rect x="348" y="256" width="40" height="14" rx="7" transform="rotate(-4 368 263)"/>
+    <rect x="402" y="258" width="42" height="14" rx="7" transform="rotate(9 423 265)"/>
+  </g>
+  <!-- Scattered pellets in front -->
+  <g fill="#6d4829" stroke="#432a15" stroke-width="1.5">
+    <rect x="275" y="472" width="32" height="12" rx="6" transform="rotate(18 291 478)"/>
+    <rect x="315" y="484" width="34" height="12" rx="6" transform="rotate(-8 332 490)"/>
+    <rect x="470" y="480" width="34" height="12" rx="6" transform="rotate(10 487 486)"/>
+    <rect x="515" y="470" width="30" height="12" rx="6" transform="rotate(-20 530 476)"/>
+  </g>
+</svg>

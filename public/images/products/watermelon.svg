@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#f1efe9"/>
+    </radialGradient>
+    <radialGradient id="wm" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="60%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="405" cy="490" rx="260" ry="34" fill="#d6d3d1" opacity="0.55"/>
+  <!-- Whole watermelon -->
+  <ellipse cx="350" cy="315" rx="165" ry="138" fill="url(#wm)"/>
+  <path d="M250 205 Q290 315 255 425" stroke="#14532d" stroke-width="18" fill="none" opacity="0.65"/>
+  <path d="M345 178 Q375 315 345 452" stroke="#14532d" stroke-width="20" fill="none" opacity="0.65"/>
+  <path d="M440 202 Q465 315 435 428" stroke="#14532d" stroke-width="18" fill="none" opacity="0.65"/>
+  <!-- Watermelon slice in front -->
+  <path d="M350 385 L620 385 A135 135 0 0 1 350 385 Z" fill="#15803d"/>
+  <path d="M364 385 L606 385 A121 121 0 0 1 364 385 Z" fill="#dcfce7"/>
+  <path d="M376 385 L594 385 A109 109 0 0 1 376 385 Z" fill="#ef4444"/>
+  <g fill="#1c1917">
+    <ellipse cx="435" cy="422" rx="4" ry="7" transform="rotate(-15 435 422)"/>
+    <ellipse cx="485" cy="435" rx="4" ry="7"/>
+    <ellipse cx="535" cy="422" rx="4" ry="7" transform="rotate(15 535 422)"/>
+    <ellipse cx="460" cy="458" rx="4" ry="7"/>
+    <ellipse cx="512" cy="458" rx="4" ry="7"/>
+  </g>
+</svg>
