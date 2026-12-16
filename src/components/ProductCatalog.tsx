@@ -84,7 +84,7 @@ export function ProductCatalog() {
               onClick={() => setActiveTab("all")}
               className={`flex items-center justify-center rounded-lg px-2 py-2 text-xs font-semibold transition-all sm:px-3.5 sm:text-sm cursor-pointer ${
                 activeTab === "all"
-                  ? "bg-[#0d3b26] text-white shadow-xs"
+                  ? "bg-[#0b460b] text-white shadow-xs"
                   : "text-stone-600 hover:text-stone-900"
               }`}
             >
@@ -97,7 +97,7 @@ export function ProductCatalog() {
               onClick={() => setActiveTab("fruits")}
               className={`flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold transition-all sm:gap-1.5 sm:px-3.5 sm:text-sm cursor-pointer ${
                 activeTab === "fruits"
-                  ? "bg-[#0d3b26] text-white shadow-xs"
+                  ? "bg-[#0b460b] text-white shadow-xs"
                   : "text-stone-600 hover:text-stone-900"
               }`}
             >
@@ -114,7 +114,7 @@ export function ProductCatalog() {
               onClick={() => setActiveTab("cattle-feeds")}
               className={`flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold transition-all sm:gap-1.5 sm:px-3.5 sm:text-sm cursor-pointer ${
                 activeTab === "cattle-feeds"
-                  ? "bg-[#0d3b26] text-white shadow-xs"
+                  ? "bg-[#0b460b] text-white shadow-xs"
                   : "text-stone-600 hover:text-stone-900"
               }`}
             >

@@ -37,15 +37,15 @@ function FloatingCartBar() {
       <button
         type="button"
         onClick={openDrawer}
-        className="flex w-full items-center justify-between gap-4 rounded-2xl bg-[#0d3b26] px-4 py-3 text-sm font-bold text-white shadow-2xl ring-1 ring-amber-400/40 transition-transform hover:scale-[1.02] active:scale-[0.98] sm:px-5 sm:py-3.5 cursor-pointer"
+        className="flex w-full items-center justify-between gap-4 rounded-2xl bg-[#0b460b] px-4 py-3 text-sm font-bold text-white shadow-2xl ring-1 ring-[#d69412]/55 transition-transform hover:scale-[1.02] active:scale-[0.98] sm:px-5 sm:py-3.5 cursor-pointer"
       >
         <span className="flex items-center gap-2.5">
-          <ShoppingBag className="h-4 w-4 text-amber-300" />
+          <ShoppingBag className="h-4 w-4 text-[#e0a824]" />
           <span>
             {totalItems} {totalItems === 1 ? "item" : "items"} selected
           </span>
         </span>
-        <span className="rounded-lg bg-amber-400 px-3 py-1 text-xs font-extrabold text-emerald-950">
+        <span className="bg-brand-gold-gradient rounded-lg px-3 py-1 text-xs font-extrabold text-[#073207]">
           Review &amp; Enquire
         </span>
       </button>

@@ -19,10 +19,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-stone-200/80 bg-white/95 backdrop-blur-md">
       {/* Top Wholesale Announcement Strip */}
-      <div className="bg-[#0d3b26] px-3 py-2 text-center text-[11px] font-medium tracking-wide text-emerald-100 sm:px-4 sm:text-xs">
+      <div className="bg-[#0b460b] px-3 py-2 text-center text-[11px] font-medium tracking-wide text-green-50 sm:px-4 sm:text-xs">
         <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-          <strong className="font-semibold text-amber-300">
+          <span className="bg-brand-gold-gradient h-1.5 w-1.5 shrink-0 rounded-full" />
+          <strong className="text-brand-gold-metallic font-bold">
             Wholesale &amp; Bulk Pre-Orders Only
           </strong>
           <span className="hidden sm:inline">- No Retail Sales - Karaikudi</span>
@@ -73,12 +73,12 @@ export function Navbar() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open Enquiry Cart (${totalItems} items)`}
-            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d3b26] text-white shadow-sm transition-all hover:bg-emerald-900 active:scale-[0.98] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm sm:font-semibold cursor-pointer"
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b460b] text-white shadow-sm transition-all hover:bg-[#145c14] active:scale-[0.98] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm sm:font-semibold cursor-pointer"
           >
-            <ShoppingBag className="h-4 w-4 text-amber-300 transition-transform group-hover:-rotate-6" />
+            <ShoppingBag className="h-4 w-4 text-[#e0a824] transition-transform group-hover:-rotate-6" />
             <span className="hidden sm:inline">Enquiry Cart</span>
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1 text-[11px] font-extrabold text-emerald-950 ring-2 ring-white sm:static sm:px-1.5 sm:ring-0">
+              <span className="bg-brand-gold-gradient absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-extrabold text-[#073207] ring-2 ring-white sm:static sm:px-1.5 sm:ring-0">
                 {totalItems}
               </span>
             )}

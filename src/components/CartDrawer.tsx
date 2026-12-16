@@ -190,7 +190,7 @@ export function CartDrawer() {
                 <ArrowLeft className="h-4 w-4" />
               </button>
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d3b26] text-amber-300 shadow-xs sm:h-10 sm:w-10">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b460b] text-[#e0a824] shadow-xs sm:h-10 sm:w-10">
                 <ShoppingBag className="h-4 w-4" />
               </div>
             )}
@@ -258,7 +258,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-6 w-full rounded-xl bg-[#0d3b26] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 cursor-pointer"
+                className="mt-6 w-full rounded-xl bg-[#0b460b] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#145c14] cursor-pointer"
               >
                 Continue Browsing Catalog
               </button>
@@ -278,7 +278,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-6 rounded-xl bg-[#0d3b26] px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-900 cursor-pointer"
+                className="mt-6 rounded-xl bg-[#0b460b] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#145c14] cursor-pointer"
               >
                 Browse Products
               </button>
@@ -525,10 +525,10 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={() => setStep("details")}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d3b26] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-900 active:scale-[0.99] cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b460b] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#145c14] active:scale-[0.99] cursor-pointer"
             >
               <span>Next</span>
-              <ArrowRight className="h-4 w-4 text-amber-300" />
+              <ArrowRight className="h-4 w-4 text-[#e0a824]" />
             </button>
           </div>
         )}
@@ -539,7 +539,7 @@ export function CartDrawer() {
               type="submit"
               form="enquiry-form"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d3b26] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b460b] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#145c14] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -548,7 +548,7 @@ export function CartDrawer() {
                 </>
               ) : (
                 <>
-                  <Mail className="h-4 w-4 text-amber-300" />
+                  <Mail className="h-4 w-4 text-[#e0a824]" />
                   <span>Send Bulk Enquiry</span>
                 </>
               )}

@@ -24,23 +24,23 @@ export function HeroBanner() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#0d3b26] text-white"
+      className="relative flex min-h-[calc(100dvh-6rem)] items-center overflow-hidden bg-gradient-to-br from-[#073207] via-[#0b460b] to-[#135c13] text-white lg:block lg:min-h-0"
     >
       {/* Subtle ambient background accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl sm:h-[28rem] sm:w-[28rem]"
+        className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-[#d69412]/15 blur-3xl sm:h-[28rem] sm:w-[28rem]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#3b9a14]/15 blur-3xl sm:h-96 sm:w-96"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/70 bg-emerald-950/60 px-3 py-1 text-[11px] font-semibold text-amber-300 sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d69412]/50 bg-[#073207]/75 px-3 py-1 text-[11px] font-semibold text-[#e6b333] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>Karaikudi, Tamil Nadu - Wholesale Supply Hub</span>
             </div>
@@ -60,7 +60,7 @@ export function HeroBanner() {
               <button
                 type="button"
                 onClick={() => scrollToSection("products")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-emerald-950/30 transition-all hover:bg-amber-300 active:scale-[0.98] sm:w-auto cursor-pointer"
+                className="bg-brand-gold-gradient inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-[#073207] shadow-lg shadow-black/25 transition-all active:scale-[0.98] sm:w-auto cursor-pointer"
               >
                 <span>Explore Wholesale Catalog</span>
                 <ArrowRight className="h-4 w-4" />
@@ -68,21 +68,21 @@ export function HeroBanner() {
               <button
                 type="button"
                 onClick={() => scrollToSection("about")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/70 bg-emerald-900/40 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800/60 sm:w-auto cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#d69412]/50 bg-[#073207]/45 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#073207]/75 sm:w-auto cursor-pointer"
               >
-                <ShieldCheck className="h-4 w-4 text-amber-300" />
+                <ShieldCheck className="h-4 w-4 text-[#e0a824]" />
                 <span>About Our Business</span>
               </button>
             </div>
 
             {/* Trust Metrics Bar */}
-            <div className="mt-6 grid grid-cols-3 gap-2.5 border-t border-emerald-800/80 pt-5 sm:mt-7 sm:max-w-lg sm:gap-4 sm:pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-2.5 border-t border-[#d69412]/35 pt-5 sm:mt-7 sm:max-w-lg sm:gap-4 sm:pt-5">
               {HERO_STATS.map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-base font-extrabold text-amber-300 sm:text-xl">
+                  <p className="text-brand-gold-metallic text-base font-extrabold sm:text-xl">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-emerald-200/80 sm:text-xs">
+                  <p className="mt-0.5 text-[11px] font-medium text-green-100/80 sm:text-xs">
                     {stat.label}
                   </p>
                 </div>
@@ -159,15 +159,15 @@ export function HeroBanner() {
             </div>
 
             {/* Floating Wholesale Verification Badge */}
-            <div className="absolute -bottom-4 -left-6 flex items-center gap-3 rounded-2xl border border-emerald-700/60 bg-emerald-950/95 px-4 py-3 shadow-2xl backdrop-blur-md">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+            <div className="absolute -bottom-4 -left-6 flex items-center gap-3 rounded-2xl border border-[#d69412]/50 bg-[#073207]/95 px-4 py-3 shadow-2xl backdrop-blur-md">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d69412]/20 text-[#e6b333]">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-bold text-white">
                   Bulk Pre-Order Dispatch
                 </p>
-                <p className="text-[11px] text-emerald-200/80">
+                <p className="text-[11px] text-green-100/80">
                   Graded daily for shops &amp; farms
                 </p>
               </div>

@@ -63,11 +63,11 @@ export function AboutSection() {
                   key={item.step}
                   className="flex items-start gap-4 rounded-2xl border border-stone-200/80 bg-white p-5 shadow-xs"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-950 text-amber-300">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0b460b] text-[#e0a824]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold tracking-widest text-amber-700 uppercase">
+                    <p className="text-[11px] font-bold tracking-widest text-[#a6760c] uppercase">
                       Step {item.step}
                     </p>
                     <h3 className="mt-0.5 text-sm font-bold text-stone-900">
@@ -124,7 +124,7 @@ export function AboutSection() {
                     key={item.title}
                     className="flex items-start gap-4 rounded-2xl border border-stone-200/80 bg-[#faf9f6] p-5 transition-all hover:border-emerald-300 hover:bg-emerald-50/30"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0d3b26] text-amber-300 shadow-xs">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0b460b] text-[#e0a824] shadow-xs">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>

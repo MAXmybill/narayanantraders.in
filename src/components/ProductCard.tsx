@@ -41,8 +41,8 @@ export function ProductCard({ product }: ProductCardProps) {
         <span
           className={`absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px] ${
             product.category === "fruits"
-              ? "bg-[#0d3b26]/85 text-amber-300"
-              : "bg-amber-950/85 text-amber-200"
+              ? "bg-[#0b460b]/90 text-[#e6b333]"
+              : "bg-[#5c3605]/90 text-[#e6b333]"
           }`}
         >
           {product.category === "fruits" ? "Fresh Fruit" : "Cattle Feed"}
@@ -118,7 +118,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   )
                 }
                 aria-label={`Increase ${selectedUnit} quantity of ${product.name}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0d3b26] text-white shadow-xs transition-colors hover:bg-emerald-900 sm:h-8 sm:w-8 cursor-pointer"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0b460b] text-white shadow-xs transition-colors hover:bg-[#145c14] sm:h-8 sm:w-8 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
@@ -127,9 +127,9 @@ export function ProductCard({ product }: ProductCardProps) {
             <button
               type="button"
               onClick={() => addToCart(product, selectedUnit)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0d3b26] px-2.5 py-2 text-xs font-semibold text-white transition-all hover:bg-emerald-900 active:scale-[0.98] sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm cursor-pointer"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0b460b] px-2.5 py-2 text-xs font-semibold text-white transition-all hover:bg-[#145c14] active:scale-[0.98] sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm cursor-pointer"
             >
-              <ShoppingCart className="h-3.5 w-3.5 shrink-0 text-amber-300 sm:h-4 sm:w-4" />
+              <ShoppingCart className="h-3.5 w-3.5 shrink-0 text-[#e0a824] sm:h-4 sm:w-4" />
               <span>Add ({selectedUnit})</span>
             </button>
           )}
