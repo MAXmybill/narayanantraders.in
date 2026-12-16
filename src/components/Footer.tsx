@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Clock, MapPin, ShieldCheck } from "lucide-react";
 import { scrollToSection } from "@/lib/scroll";
 
@@ -9,13 +10,24 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-10">
           <div className="sm:col-span-2 md:col-span-5">
-            <div>
-              <p className="font-display text-lg font-bold text-white">
-                Narayanan Traders
-              </p>
-              <p className="text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
-                Karaikudi Wholesale Hub
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+                <Image
+                  src="/images/products/NTS Logo.png (2).png"
+                  alt="Narayanan Traders Logo"
+                  fill
+                  sizes="48px"
+                  className="object-contain"
+                />
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-white">
+                  Narayanan Traders
+                </p>
+                <p className="text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
+                  Karaikudi Wholesale Hub
+                </p>
+              </div>
             </div>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-emerald-200/85">
               Trusted wholesale supplier of fresh fruits and nutritious cattle

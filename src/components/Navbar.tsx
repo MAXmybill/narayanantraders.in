@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { scrollToSection } from "@/lib/scroll";
@@ -34,15 +35,18 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => scrollToSection("top")}
+          aria-label="Narayanan Traders - Back to top"
           className="group flex items-center text-left cursor-pointer"
         >
-          <div className="leading-tight">
-            <p className="font-display whitespace-nowrap text-[16px] font-bold tracking-tight text-stone-900 sm:text-xl">
-              Narayanan Traders
-            </p>
-            <p className="whitespace-nowrap text-[10px] font-semibold tracking-wider text-emerald-800 uppercase sm:text-[11px] sm:tracking-widest">
-              Fruits &amp; Cattle Feeds
-            </p>
+          <div className="relative h-10 w-36 shrink-0 sm:h-12 sm:w-44">
+            <Image
+              src="/images/products/NTS logo transparent.png"
+              alt="Narayanan Traders"
+              fill
+              priority
+              sizes="(max-width: 640px) 144px, 176px"
+              className="object-contain object-left"
+            />
           </div>
         </button>
 
