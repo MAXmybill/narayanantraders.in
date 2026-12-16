@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Loader2,
   Mail,
@@ -16,6 +18,8 @@ import { useCart } from "@/context/CartContext";
 import { QuantityUnit } from "@/types";
 
 const UNITS: QuantityUnit[] = ["Kg", "Crates", "Bags"];
+
+type DrawerStep = "review" | "details" | "success";
 
 interface SubmittedSummary {
   enquiryRef: string;
@@ -35,6 +39,7 @@ export function CartDrawer() {
     clearCart,
   } = useCart();
 
+  const [step, setStep] = useState<DrawerStep>("review");
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
@@ -44,6 +49,22 @@ export function CartDrawer() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] =
     useState<SubmittedSummary | null>(null);
+
+  // Reset to review step whenever drawer opens fresh
+  useEffect(() => {
+    if (isDrawerOpen) {
+      setStep("review");
+      setErrorMessage(null);
+      setSubmittedSummary(null);
+    }
+  }, [isDrawerOpen]);
+
+  // If all items are removed while on details step, return to review
+  useEffect(() => {
+    if (items.length === 0 && step === "details") {
+      setStep("review");
+    }
+  }, [items.length, step]);
 
   // Lock background scroll and allow Escape key to close drawer
   useEffect(() => {
@@ -74,6 +95,7 @@ export function CartDrawer() {
     if (submittedSummary) {
       setSubmittedSummary(null);
     }
+    setStep("review");
     closeDrawer();
   };
 
@@ -127,6 +149,7 @@ export function CartDrawer() {
         customerName: submittedName,
         phone: submittedPhone,
       });
+      setStep("success");
     } catch (err) {
       setErrorMessage(
         err instanceof Error ? err.message : "Something went wrong."
@@ -149,20 +172,38 @@ export function CartDrawer() {
         onClick={handleClose}
       />
 
-      {/* Drawer Panel (uses 100dvh for mobile browser bars & virtual keyboards) */}
+      {/* Drawer Panel */}
       <div className="animate-slide-in-right relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-white shadow-2xl">
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-stone-200 px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d3b26] text-amber-300 shadow-xs sm:h-10 sm:w-10">
-              <ShoppingBag className="h-4 w-4" />
-            </div>
+            {step === "details" ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorMessage(null);
+                  setStep("review");
+                }}
+                aria-label="Back to cart items"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 text-stone-700 transition-colors hover:bg-stone-100 cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            ) : (
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d3b26] text-amber-300 shadow-xs sm:h-10 sm:w-10">
+                <ShoppingBag className="h-4 w-4" />
+              </div>
+            )}
             <div>
               <h2 className="text-sm font-bold text-stone-900 sm:text-base">
-                Enquiry Cart ({items.length})
+                {step === "review" && `Enquiry Cart (${items.length})`}
+                {step === "details" && "Contact Details"}
+                {step === "success" && "Enquiry Confirmed"}
               </h2>
               <p className="text-[11px] text-stone-500 sm:text-xs">
-                Wholesale &amp; bulk pre-order enquiry
+                {step === "review" && "Step 1 of 2 - Review selected items"}
+                {step === "details" && "Step 2 of 2 - Enter details to send"}
+                {step === "success" && "Narayanan Traders - Karaikudi"}
               </p>
             </div>
           </div>
@@ -178,8 +219,8 @@ export function CartDrawer() {
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-5 sm:py-5">
-          {submittedSummary ? (
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5">
+          {step === "success" && submittedSummary ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                 <CheckCircle2 className="h-9 w-9" />
@@ -200,7 +241,7 @@ export function CartDrawer() {
                   </span>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-emerald-800">Products Requested</span>
+                  <span className="text-emerald-800">Items Requested</span>
                   <span className="font-bold">
                     {submittedSummary.itemCount}{" "}
                     {submittedSummary.itemCount === 1 ? "item" : "items"}
@@ -208,7 +249,9 @@ export function CartDrawer() {
                 </div>
                 <div className="mt-1.5 flex items-center justify-between">
                   <span className="text-emerald-800">Callback Number</span>
-                  <span className="font-semibold">{submittedSummary.phone}</span>
+                  <span className="font-semibold">
+                    {submittedSummary.phone}
+                  </span>
                 </div>
               </div>
 
@@ -240,8 +283,8 @@ export function CartDrawer() {
                 Browse Products
               </button>
             </div>
-          ) : (
-            <div className="space-y-6">
+          ) : step === "review" ? (
+            <div className="space-y-4">
               {/* Items Header + Clear All */}
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold tracking-wider text-stone-500 uppercase">
@@ -260,7 +303,7 @@ export function CartDrawer() {
               <ul className="space-y-3">
                 {items.map(({ product, quantity, unit }) => (
                   <li
-                    key={product.id}
+                    key={`${product.id}-${unit}`}
                     className="flex gap-3 rounded-xl border border-stone-200 bg-stone-50/70 p-2.5 sm:p-3"
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-stone-200 sm:h-16 sm:w-16">
@@ -287,8 +330,8 @@ export function CartDrawer() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeFromCart(product.id)}
-                          aria-label={`Remove ${product.name}`}
+                          onClick={() => removeFromCart(product.id, unit)}
+                          aria-label={`Remove ${product.name} (${unit})`}
                           className="rounded-lg p-1 text-stone-400 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -300,7 +343,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(product.id, quantity - 1)
+                              updateQuantity(product.id, unit, quantity - 1)
                             }
                             aria-label="Decrease quantity"
                             className="flex h-8 w-8 items-center justify-center text-stone-600 hover:bg-stone-100 cursor-pointer"
@@ -316,6 +359,7 @@ export function CartDrawer() {
                             onChange={(e) =>
                               updateQuantity(
                                 product.id,
+                                unit,
                                 Number(e.target.value) || 1
                               )
                             }
@@ -325,7 +369,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(product.id, quantity + 1)
+                              updateQuantity(product.id, unit, quantity + 1)
                             }
                             aria-label="Increase quantity"
                             className="flex h-8 w-8 items-center justify-center text-stone-600 hover:bg-stone-100 cursor-pointer"
@@ -339,6 +383,7 @@ export function CartDrawer() {
                           onChange={(e) =>
                             updateUnit(
                               product.id,
+                              unit,
                               e.target.value as QuantityUnit
                             )
                           }
@@ -356,137 +401,160 @@ export function CartDrawer() {
                   </li>
                 ))}
               </ul>
-
-              {/* Enquiry Form (text-base on mobile prevents iOS Safari zoom) */}
-              <form
-                id="enquiry-form"
-                onSubmit={handleSubmit}
-                className="space-y-3.5 border-t border-stone-200 pt-5"
-              >
-                <div>
-                  <h3 className="text-sm font-extrabold text-stone-900">
-                    Your Contact Details
-                  </h3>
-                  <p className="text-xs text-stone-500">
-                    We will receive your selected items via email and contact
-                    you with wholesale rates and availability.
-                  </p>
-                </div>
-
-                {/* Hidden Honeypot */}
-                <input
-                  type="text"
-                  name="companyWebsite"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="hidden"
-                  aria-hidden="true"
-                />
-
-                <div>
-                  <label
-                    htmlFor="customerName"
-                    className="block text-xs font-semibold text-stone-700"
-                  >
-                    Name / Shop Name *
-                  </label>
-                  <input
-                    id="customerName"
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g., Sri Murugan Fruit Stall"
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-xs font-semibold text-stone-700"
-                  >
-                    Mobile / WhatsApp Number *
-                  </label>
-                  <input
-                    id="phone"
-                    type="tel"
-                    inputMode="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g., +91 98765 43210"
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="location"
-                    className="block text-xs font-semibold text-stone-700"
-                  >
-                    City / Delivery Location *
-                  </label>
-                  <input
-                    id="location"
-                    type="text"
-                    required
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="e.g., Karaikudi"
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="notes"
-                    className="block text-xs font-semibold text-stone-700"
-                  >
-                    Additional Notes (Optional)
-                  </label>
-                  <textarea
-                    id="notes"
-                    rows={2}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Preferred delivery date, timing, or special requirements..."
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
-                  />
-                </div>
-
-                {errorMessage && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
-                  >
-                    {errorMessage}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d3b26] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Sending Enquiry...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Mail className="h-4 w-4 text-amber-300" />
-                      <span>Send Bulk Enquiry</span>
-                    </>
-                  )}
-                </button>
-              </form>
             </div>
+          ) : (
+            /* Step 2: Customer Details Form */
+            <form
+              id="enquiry-form"
+              onSubmit={handleSubmit}
+              className="space-y-4"
+            >
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-950">
+                <span className="font-semibold">
+                  {items.length} {items.length === 1 ? "item" : "items"} ready
+                  for enquiry
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStep("review")}
+                  className="font-bold text-emerald-800 underline underline-offset-2 hover:text-emerald-950 cursor-pointer"
+                >
+                  Edit items
+                </button>
+              </div>
+
+              {/* Hidden Honeypot */}
+              <input
+                type="text"
+                name="companyWebsite"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div>
+                <label
+                  htmlFor="customerName"
+                  className="block text-xs font-semibold text-stone-700"
+                >
+                  Name / Shop Name *
+                </label>
+                <input
+                  id="customerName"
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="e.g., Sri Murugan Fruit Stall"
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block text-xs font-semibold text-stone-700"
+                >
+                  Mobile / WhatsApp Number *
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  inputMode="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="e.g., +91 98765 43210"
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="location"
+                  className="block text-xs font-semibold text-stone-700"
+                >
+                  City / Delivery Location *
+                </label>
+                <input
+                  id="location"
+                  type="text"
+                  required
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="e.g., Karaikudi"
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="notes"
+                  className="block text-xs font-semibold text-stone-700"
+                >
+                  Additional Notes (Optional)
+                </label>
+                <textarea
+                  id="notes"
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Preferred delivery date, timing, or special requirements..."
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base text-stone-900 placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none sm:text-sm"
+                />
+              </div>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+                >
+                  {errorMessage}
+                </div>
+              )}
+            </form>
           )}
         </div>
+
+        {/* Fixed Bottom Action Bar */}
+        {items.length > 0 && step === "review" && (
+          <div className="shrink-0 border-t border-stone-200 bg-white px-4 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:px-5">
+            <button
+              type="button"
+              onClick={() => setStep("details")}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d3b26] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-900 active:scale-[0.99] cursor-pointer"
+            >
+              <span>Next</span>
+              <ArrowRight className="h-4 w-4 text-amber-300" />
+            </button>
+          </div>
+        )}
+
+        {items.length > 0 && step === "details" && (
+          <div className="shrink-0 border-t border-stone-200 bg-white px-4 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:px-5">
+            <button
+              type="submit"
+              form="enquiry-form"
+              disabled={isSubmitting}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d3b26] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Sending Enquiry...</span>
+                </>
+              ) : (
+                <>
+                  <Mail className="h-4 w-4 text-amber-300" />
+                  <span>Send Bulk Enquiry</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

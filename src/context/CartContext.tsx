@@ -24,12 +24,21 @@ interface CartContextValue {
   dismissToast: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  updateUnit: (productId: string, unit: QuantityUnit) => void;
+  addToCart: (product: Product, unit?: QuantityUnit) => void;
+  removeFromCart: (productId: string, unit: QuantityUnit) => void;
+  updateQuantity: (
+    productId: string,
+    unit: QuantityUnit,
+    quantity: number
+  ) => void;
+  updateUnit: (
+    productId: string,
+    fromUnit: QuantityUnit,
+    toUnit: QuantityUnit
+  ) => void;
   clearCart: () => void;
-  getItem: (productId: string) => CartItem | undefined;
+  getItem: (productId: string, unit: QuantityUnit) => CartItem | undefined;
+  getItemsByProduct: (productId: string) => CartItem[];
 }
 
 const STORAGE_KEY = "narayanan_traders_cart_v2";
@@ -86,12 +95,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addToCart = useCallback(
-    (product: Product) => {
+    (product: Product, unit?: QuantityUnit) => {
+      const targetUnit = unit ?? product.defaultUnit;
       setItems((prev) => {
-        const existing = prev.find((item) => item.product.id === product.id);
+        const existing = prev.find(
+          (item) =>
+            item.product.id === product.id && item.unit === targetUnit
+        );
         if (existing) {
           return prev.map((item) =>
-            item.product.id === product.id
+            item.product.id === product.id && item.unit === targetUnit
               ? { ...item, quantity: item.quantity + 1 }
               : item
           );
@@ -101,45 +114,100 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           {
             product,
             quantity: 1,
-            unit: product.defaultUnit,
+            unit: targetUnit,
           },
         ];
       });
-      showToast(`Added ${product.name} to enquiry cart`);
+      showToast(`Added ${product.name} (${targetUnit}) to cart`);
     },
     [showToast]
   );
 
-  const removeFromCart = useCallback((productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
-  }, []);
+  const removeFromCart = useCallback(
+    (productId: string, unit: QuantityUnit) => {
+      setItems((prev) =>
+        prev.filter(
+          (item) => !(item.product.id === productId && item.unit === unit)
+        )
+      );
+    },
+    []
+  );
 
-  const updateQuantity = useCallback((productId: string, quantity: number) => {
-    if (quantity <= 0) {
-      setItems((prev) => prev.filter((item) => item.product.id !== productId));
-      return;
-    }
-    setItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId
-          ? { ...item, quantity: Math.min(100000, Math.floor(quantity)) }
-          : item
-      )
-    );
-  }, []);
+  const updateQuantity = useCallback(
+    (productId: string, unit: QuantityUnit, quantity: number) => {
+      if (quantity <= 0) {
+        setItems((prev) =>
+          prev.filter(
+            (item) => !(item.product.id === productId && item.unit === unit)
+          )
+        );
+        return;
+      }
+      setItems((prev) =>
+        prev.map((item) =>
+          item.product.id === productId && item.unit === unit
+            ? { ...item, quantity: Math.min(100000, Math.floor(quantity)) }
+            : item
+        )
+      );
+    },
+    []
+  );
 
-  const updateUnit = useCallback((productId: string, unit: QuantityUnit) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId ? { ...item, unit } : item
-      )
-    );
-  }, []);
+  const updateUnit = useCallback(
+    (productId: string, fromUnit: QuantityUnit, toUnit: QuantityUnit) => {
+      if (fromUnit === toUnit) return;
+      setItems((prev) => {
+        const source = prev.find(
+          (item) => item.product.id === productId && item.unit === fromUnit
+        );
+        if (!source) return prev;
+
+        const targetExists = prev.find(
+          (item) => item.product.id === productId && item.unit === toUnit
+        );
+
+        if (targetExists) {
+          // Merge quantities if the destination unit already exists for this product
+          return prev
+            .filter(
+              (item) =>
+                !(item.product.id === productId && item.unit === fromUnit)
+            )
+            .map((item) =>
+              item.product.id === productId && item.unit === toUnit
+                ? {
+                    ...item,
+                    quantity: Math.min(100000, item.quantity + source.quantity),
+                  }
+                : item
+            );
+        }
+
+        return prev.map((item) =>
+          item.product.id === productId && item.unit === fromUnit
+            ? { ...item, unit: toUnit }
+            : item
+        );
+      });
+    },
+    []
+  );
 
   const clearCart = useCallback(() => setItems([]), []);
 
   const getItem = useCallback(
-    (productId: string) => items.find((item) => item.product.id === productId),
+    (productId: string, unit: QuantityUnit) =>
+      items.find(
+        (item) => item.product.id === productId && item.unit === unit
+      ),
+    [items]
+  );
+
+  const getItemsByProduct = useCallback(
+    (productId: string) =>
+      items.filter((item) => item.product.id === productId),
     [items]
   );
 
@@ -159,6 +227,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     updateUnit,
     clearCart,
     getItem,
+    getItemsByProduct,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
