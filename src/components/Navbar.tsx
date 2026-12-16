@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, ShoppingBag, Sprout, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { scrollToSection } from "@/lib/scroll";
 
 const NAV_LINKS = [
-  { href: "#products", label: "Catalog" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#about", label: "About Us" },
+  { id: "products", label: "Catalog" },
+  { id: "how-it-works", label: "How It Works" },
+  { id: "about", label: "About Us" },
 ];
 
 export function Navbar() {
@@ -30,19 +31,20 @@ export function Navbar() {
 
       {/* Main Navigation Bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-8">
-        <a href="#top" className="group flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0d3b26] text-amber-400 shadow-sm ring-1 ring-emerald-900/10 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10">
-            <Sprout className="h-4 w-4 sm:h-5 sm:w-5" />
-          </div>
+        <button
+          type="button"
+          onClick={() => scrollToSection("top")}
+          className="group flex items-center text-left cursor-pointer"
+        >
           <div className="leading-tight">
-            <p className="font-display whitespace-nowrap text-[15px] font-bold tracking-tight text-stone-900 sm:text-xl">
+            <p className="font-display whitespace-nowrap text-[16px] font-bold tracking-tight text-stone-900 sm:text-xl">
               Narayanan Traders
             </p>
             <p className="whitespace-nowrap text-[10px] font-semibold tracking-wider text-emerald-800 uppercase sm:text-[11px] sm:tracking-widest">
               Fruits &amp; Cattle Feeds
             </p>
           </div>
-        </a>
+        </button>
 
         {/* Desktop Nav */}
         <nav
@@ -50,13 +52,14 @@ export function Navbar() {
           className="hidden items-center gap-8 text-sm font-semibold text-stone-600 md:flex"
         >
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-emerald-900"
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => scrollToSection(link.id)}
+              className="transition-colors hover:text-emerald-900 cursor-pointer"
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </nav>
 
@@ -101,14 +104,17 @@ export function Navbar() {
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-900"
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  scrollToSection(link.id);
+                }}
+                className="rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-900 cursor-pointer"
               >
                 {link.label}
-              </a>
+              </button>
             ))}
           </div>
         </nav>

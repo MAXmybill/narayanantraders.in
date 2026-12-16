@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 
 const HERO_STATS = [
   { value: "19+", label: "Wholesale Items" },
@@ -54,20 +57,22 @@ export function HeroBanner() {
 
             {/* Mobile-first full-width stacked CTAs, inline on sm+ */}
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <a
-                href="#products"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-emerald-950/30 transition-all hover:bg-amber-300 active:scale-[0.98] sm:w-auto"
+              <button
+                type="button"
+                onClick={() => scrollToSection("products")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-emerald-950/30 transition-all hover:bg-amber-300 active:scale-[0.98] sm:w-auto cursor-pointer"
               >
                 <span>Explore Wholesale Catalog</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#about"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/70 bg-emerald-900/40 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800/60 sm:w-auto"
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("about")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/70 bg-emerald-900/40 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800/60 sm:w-auto cursor-pointer"
               >
                 <ShieldCheck className="h-4 w-4 text-amber-300" />
                 <span>About Our Business</span>
-              </a>
+              </button>
             </div>
 
             {/* Trust Metrics Bar */}

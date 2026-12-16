@@ -54,6 +54,16 @@ function FloatingCartBar() {
 }
 
 export default function HomePage() {
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <Navbar />

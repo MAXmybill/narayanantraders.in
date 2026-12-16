@@ -1,4 +1,7 @@
-import { Clock, MapPin, ShieldCheck, Sprout } from "lucide-react";
+"use client";
+
+import { Clock, MapPin, ShieldCheck } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 
 export function Footer() {
   return (
@@ -6,18 +9,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-10">
           <div className="sm:col-span-2 md:col-span-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-amber-400 ring-1 ring-white/10">
-                <Sprout className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-white">
-                  Narayanan Traders
-                </p>
-                <p className="text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
-                  Karaikudi Wholesale Hub
-                </p>
-              </div>
+            <div>
+              <p className="font-display text-lg font-bold text-white">
+                Narayanan Traders
+              </p>
+              <p className="text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
+                Karaikudi Wholesale Hub
+              </p>
             </div>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-emerald-200/85">
               Trusted wholesale supplier of fresh fruits and nutritious cattle
@@ -32,19 +30,31 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-xs font-medium text-emerald-100/90">
               <li>
-                <a href="#products" className="hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("products")}
+                  className="hover:text-white cursor-pointer"
+                >
                   Catalog
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("how-it-works")}
+                  className="hover:text-white cursor-pointer"
+                >
                   How It Works
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#about" className="hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("about")}
+                  className="hover:text-white cursor-pointer"
+                >
                   About Us
-                </a>
+                </button>
               </li>
             </ul>
           </div>
